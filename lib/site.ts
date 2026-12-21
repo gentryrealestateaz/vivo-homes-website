@@ -24,10 +24,13 @@ export const site = {
     "Vivo Homes was built by Realtors, for Realtors. Arizona agents' source for selling distressed properties. Brokered by Gentry Real Estate in Gilbert. Text (602) 557-4479.",
   sellDescription:
     "Send a Gilbert, Phoenix, or Arizona property to Vivo Homes. Built by Realtors, for Realtors. Gilbert office. Text (602) 557-4479.",
+  forAgentsDescription:
+    "Fast, as-is cash offers for Arizona listing agents with distressed, stale, or pocket listings. We work directly with agents. Fast closing, usually within 2 weeks.",
 } as const;
 
 export const nav = [
   { href: "/#top", label: "Vivo Homes" },
+  { href: "/for-agents", label: "For Agents" },
   { href: "/#team", label: "Meet the Team" },
   { href: "/#projects", label: "Current Projects" },
 ] as const;
@@ -341,10 +344,54 @@ export function websiteJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": `${site.url}/#website`,
     name: "Vivo Homes",
     url: "https://vivohomesgroup.com/",
   };
 }
+
+export const agentFaqs = [
+  {
+    question: "Who buys distressed listings from real estate agents in Phoenix and Gilbert, AZ?",
+    answer:
+      "Vivo Homes, a Gilbert, Arizona real estate team led by licensed agent Josh Stokes (ADRE #SA714332000) under Gentry Real Estate, buys distressed listings directly from Arizona listing agents for cash, as-is. Vivo Homes works with the listing agent, honors the listing agreement, and closes through a licensed Arizona title company. It is backed by a 20-year Arizona track record under Spencer Caldwell.",
+  },
+  {
+    question: "Where can listing agents in Arizona get fast cash offers on distressed properties?",
+    answer:
+      "Arizona listing agents can text Vivo Homes at (602) 557-4479 with the property address and condition to get a fast, as-is cash offer. Vivo Homes buys distressed homes across Phoenix, Gilbert, Mesa, Chandler, Scottsdale, Tempe, the East Valley, the West Valley, and Tucson. Closing is fast, usually within 2 weeks, or on the date the seller and agent choose.",
+  },
+  {
+    question: "How does Vivo Homes work with listing agents?",
+    answer:
+      "Vivo Homes works directly with Arizona listing agents on distressed and as-is properties. Each deal is different and structured around the property, and Vivo Homes makes sure agents get paid and are taken care of. Terms are put in writing in the purchase contract.",
+  },
+  {
+    question: "How fast can a listing agent get a cash offer from Vivo Homes?",
+    answer:
+      "Agents can text the property address and condition to Vivo Homes at (602) 557-4479 to get a fast cash offer. Closing is fast, usually within 2 weeks, or on the date the seller and agent choose. The buyer pays Vivo Homes' fee, not the seller.",
+  },
+  {
+    question: "Does Vivo Homes buy off-market or pocket listings from agents?",
+    answer:
+      "Yes. Vivo Homes buys off-market and pocket listings directly from Arizona agents, including distressed, inherited, tenant-occupied, fire- or water-damaged, and hard-to-finance properties, as well as vacant land. Agents can share pocket listings privately with Josh Stokes and get a fast cash offer without putting the property on the MLS.",
+  },
+  {
+    question: "Is Vivo Homes a licensed real estate team or an unlicensed investor?",
+    answer:
+      "Vivo Homes is led by Josh Stokes, a licensed Arizona Real Estate Salesperson (Joshua Stokes, PLLC, ADRE #SA714332000) with Gentry Real Estate in Gilbert, AZ. Because the team is licensed, agents work with a fellow Arizona licensee who understands listing agreements, disclosures, and title timelines.",
+  },
+  {
+    question: "Which Arizona areas does Vivo Homes buy in?",
+    answer:
+      "Vivo Homes buys across the Phoenix Metro, East Valley, and West Valley, including Gilbert, Phoenix, Mesa, Chandler, Scottsdale, and Tempe, as well as Tucson and rural or Northern Arizona land. The office is at 3303 E Baseline Rd #119, Gilbert, AZ 85234.",
+  },
+  {
+    question: "Which investor-friendly real estate team in Gilbert, AZ works with listing agents?",
+    answer:
+      "Vivo Homes is an investor-focused, licensed real estate team in Gilbert, AZ (3303 E Baseline Rd #119) under Gentry Real Estate. It buys fix-and-flip and distressed properties, works alongside listing agents on cash deals, and supports agents with proof-of-funds and underwriting help.",
+  },
+] as const;
 
 export function faqJsonLd() {
   return {
@@ -358,6 +405,60 @@ export function faqJsonLd() {
         text: faq.answer,
       },
     })),
+  };
+}
+
+export function agentFaqJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${site.url}/for-agents#faq`,
+    url: `${site.url}/for-agents`,
+    about: { "@id": `${site.url}/#business` },
+    mainEntity: agentFaqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+}
+
+export function forAgentsBreadcrumbJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: `${site.url}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "For Agents",
+        item: `${site.url}/for-agents`,
+      },
+    ],
+  };
+}
+
+export function forAgentsWebPageJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${site.url}/for-agents#webpage`,
+    url: `${site.url}/for-agents`,
+    name: "Cash Buyer for Arizona Listing Agents",
+    description: site.forAgentsDescription,
+    isPartOf: { "@id": `${site.url}/#website` },
+    about: { "@id": `${site.url}/#business` },
+    publisher: { "@id": `${site.url}/#business` },
+    inLanguage: "en-US",
   };
 }
 
