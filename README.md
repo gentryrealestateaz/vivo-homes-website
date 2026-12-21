@@ -16,7 +16,7 @@ npm run build
 npm start
 ```
 
-Open `/` and `/sell-my-house-fast-arizona`.
+Open `/`, `/for-agents`, and `/sell-my-house-fast-arizona`.
 
 ## Forms
 

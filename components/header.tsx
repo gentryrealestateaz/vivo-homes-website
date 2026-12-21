@@ -12,7 +12,8 @@ export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const heroPage = pathname === "/" || pathname === "/sell-my-house-fast-arizona";
+  const heroPage =
+    pathname === "/" || pathname === "/sell-my-house-fast-arizona" || pathname === "/for-agents";
   const solid = scrolled || open || !heroPage;
 
   useEffect(() => {
@@ -49,7 +50,7 @@ export function Header() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-5 xl:gap-7 lg:flex" aria-label="Primary">
           {nav.map((item) => (
             <Link
               key={item.href}

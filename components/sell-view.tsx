@@ -105,7 +105,7 @@ export function SellView({
                 the file.
               </p>
               <Link
-                href="/#team"
+                href="/for-agents"
                 className="mt-5 inline-flex text-[12px] font-medium uppercase tracking-[0.16em]"
               >
                 How agents work with Vivo Homes

@@ -139,6 +139,13 @@ export function HomeView() {
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
+            <p className="mt-6 text-[15px] leading-relaxed text-ink/80">
+              Listing agents can send a distressed MLS listing or a pocket deal on the{" "}
+              <Link href="/for-agents" className="underline decoration-black/30 underline-offset-4 hover:text-ink">
+                For Agents
+              </Link>{" "}
+              page.
+            </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <span className="inline-flex bg-white px-3 py-2 ring-1 ring-black/10">
                 <Image
