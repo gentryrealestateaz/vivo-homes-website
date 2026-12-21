@@ -75,6 +75,11 @@ export const metadata: Metadata = {
   robots: siteIndexable
     ? { index: true, follow: true }
     : { index: false, follow: false, nocache: true },
+  verification: {
+    other: {
+      "msvalidate.01": "34EA90582F60D7DD35CA79B18A9FED63",
+    },
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {

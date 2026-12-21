@@ -337,6 +337,15 @@ export function businessJsonLd() {
   };
 }
 
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Vivo Homes",
+    url: "https://vivohomesgroup.com/",
+  };
+}
+
 export function faqJsonLd() {
   return {
     "@context": "https://schema.org",
