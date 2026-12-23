@@ -379,7 +379,7 @@ export const agentFaqs = [
   {
     question: "How do I send Vivo Homes a listing or pocket deal?",
     answer:
-      "Text Josh at (602) 557-4479 or email joshstokes@gentryaz.com with the address, condition notes, and photos. Pocket listings stay private.",
+      "Text or call Josh at (602) 557-4479 or email joshstokes@gentryaz.com with the address, condition notes, and photos. Pocket listings stay private.",
   },
 ] as const;
 
