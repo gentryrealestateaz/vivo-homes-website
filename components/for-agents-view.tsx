@@ -23,8 +23,6 @@ export function ForAgentsView() {
               <p>
                 We are an agent&apos;s most reliable buyer — and if we&apos;re not the buyer, we have a buyer
                 for it. Vivo Homes is backed by a 20-year Arizona track record under Spencer Caldwell.
-                Josh Stokes is a licensed Arizona Real Estate Salesperson, {site.licenseLabel},
-                brokered by {site.broker}.
               </p>
               <p>
                 The office is {site.addressFull}. Closings go through a licensed Arizona title
