@@ -374,7 +374,7 @@ export const agentFaqs = [
   {
     question: "Which Arizona areas does Vivo Homes buy in?",
     answer:
-      "Across Arizona — Gilbert, Phoenix, Scottsdale, Mesa, Chandler, Tempe, East Valley, West Valley, Tucson, and rural/Northern Arizona land.",
+      "Anywhere in the state of Arizona. Our go-to area is anywhere in the Phoenix Valley.",
   },
   {
     question: "How do I send Vivo Homes a listing or pocket deal?",
