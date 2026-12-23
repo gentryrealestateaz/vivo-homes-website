@@ -369,7 +369,7 @@ export const agentFaqs = [
   {
     question: "What sets Vivo Homes apart from an unlicensed wholesaler or typical cash buyer?",
     answer:
-      "We are an agent's most reliable buyer — and if we're not the buyer, we have a buyer for it. Our edge is that we communicate and we close. Led by licensed AZ agent Josh Stokes, Joshua Stokes, PLLC, ADRE #SA714332000 under Gentry Real Estate in Gilbert, backed by a 20-year Arizona track record under Spencer Caldwell.",
+      "We are licensed agents. We buy the projects ourselves, or we have buyers for the project. We currently are closing over 100 deals a month, and almost all of those are done through the relationships we have with other licensed agents.",
   },
   {
     question: "Which Arizona areas does Vivo Homes buy in?",
