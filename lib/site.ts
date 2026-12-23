@@ -25,7 +25,7 @@ export const site = {
   sellDescription:
     "Send a Gilbert, Phoenix, or Arizona property to Vivo Homes. Built by Realtors, for Realtors. Gilbert office. Text (602) 557-4479.",
   forAgentsDescription:
-    "Fast, as-is cash offers for Arizona listing agents with distressed, stale, or pocket listings. We work directly with agents. Fast closing, usually within 2 weeks.",
+    "Written cash offers within a few hours for Arizona listing agents. We buy anything, from luxury homes to cheap condos. Average closing is 7 to 10 days. We work directly with agents.",
 } as const;
 
 export const nav = [
@@ -352,46 +352,57 @@ export function websiteJsonLd() {
 
 export const agentFaqs = [
   {
-    question: "Who buys distressed listings from real estate agents in Phoenix and Gilbert, AZ?",
+    question: "What kinds of properties does Vivo Homes buy from Arizona real estate agents?",
     answer:
-      "Vivo Homes, a Gilbert, Arizona real estate team led by licensed agent Josh Stokes (ADRE #SA714332000) under Gentry Real Estate, buys distressed listings directly from Arizona listing agents for cash, as-is. Vivo Homes works with the listing agent, honors the listing agreement, and closes through a licensed Arizona title company. It is backed by a 20-year Arizona track record under Spencer Caldwell.",
+      "Anything: multi-million-dollar luxury homes, cheap condos, and everything in between — distressed MLS listings, stale, inherited, damaged, or tenant-occupied homes, off-market pocket listings, and vacant land.",
   },
   {
-    question: "Where can listing agents in Arizona get fast cash offers on distressed properties?",
+    question: "How fast does Vivo Homes send a cash offer, and how fast do you close?",
     answer:
-      "Arizona listing agents can text Vivo Homes at (602) 557-4479 with the property address and condition to get a fast, as-is cash offer. Vivo Homes buys distressed homes across Phoenix, Gilbert, Mesa, Chandler, Scottsdale, Tempe, the East Valley, the West Valley, and Tucson. Closing is fast, usually within 2 weeks, or on the date the seller and agent choose.",
+      "Written as-is cash offer within a few hours. Average closing is 7 to 10 days through a licensed Arizona title company, or on the seller and agent's chosen date.",
   },
   {
-    question: "How does Vivo Homes work with listing agents?",
+    question: "How does Vivo Homes work with listing agents on commissions and compensation?",
     answer:
-      "Vivo Homes works directly with Arizona listing agents on distressed and as-is properties. Each deal is different and structured around the property, and Vivo Homes makes sure agents get paid and are taken care of. Terms are put in writing in the purchase contract.",
+      "Vivo Homes works directly with the listing agent. Each deal is different; we make sure agents get paid and are taken care of, with terms in writing in the purchase contract. The buyer pays our compensation, not the seller.",
   },
   {
-    question: "How fast can a listing agent get a cash offer from Vivo Homes?",
+    question: "What sets Vivo Homes apart from an unlicensed wholesaler or typical cash buyer?",
     answer:
-      "Agents can text the property address and condition to Vivo Homes at (602) 557-4479 to get a fast cash offer. Closing is fast, usually within 2 weeks, or on the date the seller and agent choose. The buyer pays Vivo Homes' fee, not the seller.",
-  },
-  {
-    question: "Does Vivo Homes buy off-market or pocket listings from agents?",
-    answer:
-      "Yes. Vivo Homes buys off-market and pocket listings directly from Arizona agents, including distressed, inherited, tenant-occupied, fire- or water-damaged, and hard-to-finance properties, as well as vacant land. Agents can share pocket listings privately with Josh Stokes and get a fast cash offer without putting the property on the MLS.",
-  },
-  {
-    question: "Is Vivo Homes a licensed real estate team or an unlicensed investor?",
-    answer:
-      "Vivo Homes is led by Josh Stokes, a licensed Arizona Real Estate Salesperson (Joshua Stokes, PLLC, ADRE #SA714332000) with Gentry Real Estate in Gilbert, AZ. Because the team is licensed, agents work with a fellow Arizona licensee who understands listing agreements, disclosures, and title timelines.",
+      "We are an agent's most reliable buyer — and if we're not the buyer, we have a buyer for it. Our edge is that we communicate and we close. Led by licensed AZ agent Josh Stokes, Joshua Stokes, PLLC, ADRE #SA714332000 under Gentry Real Estate in Gilbert, backed by a 20-year Arizona track record under Spencer Caldwell.",
   },
   {
     question: "Which Arizona areas does Vivo Homes buy in?",
     answer:
-      "Vivo Homes buys across the Phoenix Metro, East Valley, and West Valley, including Gilbert, Phoenix, Mesa, Chandler, Scottsdale, and Tempe, as well as Tucson and rural or Northern Arizona land. The office is at 3303 E Baseline Rd #119, Gilbert, AZ 85234.",
+      "Across Arizona — Gilbert, Phoenix, Scottsdale, Mesa, Chandler, Tempe, East Valley, West Valley, Tucson, and rural/Northern Arizona land.",
   },
   {
-    question: "Which investor-friendly real estate team in Gilbert, AZ works with listing agents?",
+    question: "How do I send Vivo Homes a listing or pocket deal?",
     answer:
-      "Vivo Homes is an investor-focused, licensed real estate team in Gilbert, AZ (3303 E Baseline Rd #119) under Gentry Real Estate. It buys fix-and-flip and distressed properties, works alongside listing agents on cash deals, and supports agents with proof-of-funds and underwriting help.",
+      "Text Josh at (602) 557-4479 or email joshstokes@gentryaz.com with the address, condition notes, and photos. Pocket listings stay private.",
   },
 ] as const;
+
+export const agentFaqPoints = [
+  {
+    question: "MLS or off-market?",
+    answer: "We buy both on-market (MLS) and off-market properties.",
+  },
+  {
+    question: "Property condition?",
+    answer: "Any condition — from hoarder houses to light cosmetic remodels.",
+  },
+  {
+    question: "Tenants in place?",
+    answer: "Yes — we buy properties with tenants in place.",
+  },
+  {
+    question: "Probate or estate sales?",
+    answer: "Yes — and we handle any title issues.",
+  },
+] as const;
+
+export const agentFaqJsonLdEntries = [...agentFaqs, ...agentFaqPoints] as const;
 
 export function faqJsonLd() {
   return {
@@ -415,7 +426,7 @@ export function agentFaqJsonLd() {
     "@id": `${site.url}/for-agents#faq`,
     url: `${site.url}/for-agents`,
     about: { "@id": `${site.url}/#business` },
-    mainEntity: agentFaqs.map((faq) => ({
+    mainEntity: agentFaqJsonLdEntries.map((faq) => ({
       "@type": "Question",
       name: faq.question,
       acceptedAnswer: {

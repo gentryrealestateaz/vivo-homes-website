@@ -12,8 +12,7 @@ export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const heroPage =
-    pathname === "/" || pathname === "/sell-my-house-fast-arizona" || pathname === "/for-agents";
+  const heroPage = pathname === "/" || pathname === "/sell-my-house-fast-arizona";
   const solid = scrolled || open || !heroPage;
 
   useEffect(() => {
