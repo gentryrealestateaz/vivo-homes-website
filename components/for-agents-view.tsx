@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { TeamPhoto } from "@/components/team-photo";
+import { cityPages } from "@/lib/cities";
 import { agentFaqPoints, agentFaqs, site } from "@/lib/site";
 
 const container = "mx-auto w-full max-w-7xl px-5 sm:px-8";
@@ -117,6 +118,19 @@ export function ForAgentsView() {
               </li>
             ))}
           </ul>
+          <p className="mt-10 max-w-3xl text-[13px] leading-relaxed text-ink/55">
+            {cityPages.map((city, index) => (
+              <span key={city.slug}>
+                {index > 0 ? <span className="text-ink/35"> · </span> : null}
+                <Link
+                  href={city.path}
+                  className="underline decoration-black/20 underline-offset-4 hover:text-ink hover:decoration-black/50"
+                >
+                  {city.name}
+                </Link>
+              </span>
+            ))}
+          </p>
         </div>
       </section>
     </>

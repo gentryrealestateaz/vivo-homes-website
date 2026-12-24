@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { EqualHousing } from "@/components/equal-housing";
+import { cityPages } from "@/lib/cities";
 import { markets, nav, site } from "@/lib/site";
 
 const container = "mx-auto w-full max-w-7xl px-5 sm:px-8";
@@ -86,6 +87,23 @@ export function Footer() {
               <li key={market.id}>
                 <Link href={`/sell-my-house-fast-arizona#${market.id}`} className="hover:text-white/70">
                   {market.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className="border-t border-white/15">
+        <div className={`${container} py-8`}>
+          <h2 className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/55">
+            Markets / Service Areas
+          </h2>
+          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {cityPages.map((city) => (
+              <li key={city.slug}>
+                <Link href={city.path} className="hover:text-white/70">
+                  {city.name}, AZ
                 </Link>
               </li>
             ))}
