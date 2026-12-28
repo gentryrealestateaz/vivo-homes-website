@@ -57,28 +57,46 @@ export function AreasWeBuyView() {
 
       <section className="bg-white py-16 lg:py-20" aria-labelledby="valley-cities-heading">
         <div className={container}>
-          <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-ink/50">Valley cities</p>
+          <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-ink/50">Statewide coverage</p>
           <h2
             id="valley-cities-heading"
-            className="mt-4 max-w-3xl font-serif text-4xl font-light leading-[1.05] tracking-[0.02em] text-ink-deep md:text-5xl"
+            className="mt-4 max-w-4xl font-serif text-4xl font-light leading-[1.05] tracking-[0.02em] text-ink-deep md:text-5xl"
           >
-            Gilbert, Phoenix, Mesa, Chandler, and Scottsdale
+            Core Valley markets — and everywhere else in Arizona
           </h2>
+          <p className="mt-4 max-w-3xl text-[16px] leading-relaxed text-ink/80">
+            These five cities are our highest-volume local pages, but we buy across the entire state.
+          </p>
           <ul className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {cityPages.map((city) => (
-              <li key={city.slug} className="border border-black/10 bg-canvas p-6">
+              <li key={city.slug} className="flex h-full flex-col border border-black/10 bg-canvas p-6">
                 <h3 className="font-serif text-3xl font-light tracking-[0.02em] text-ink-deep">
                   {city.name}
                 </h3>
                 <p className="mt-3 text-[15px] leading-relaxed text-ink/75">{city.hubSummary}</p>
                 <Link
                   href={city.path}
-                  className="mt-5 inline-flex text-[12px] font-medium uppercase tracking-[0.16em] text-ink underline decoration-black/25 underline-offset-4 hover:decoration-black/60"
+                  className="mt-auto inline-flex pt-5 text-[12px] font-medium uppercase tracking-[0.16em] text-ink underline decoration-black/25 underline-offset-4 hover:decoration-black/60"
                 >
                   {city.name} cash home buyers
                 </Link>
               </li>
             ))}
+            <li className="flex h-full flex-col border border-black/10 bg-canvas p-6">
+              <h3 className="font-serif text-3xl font-light tracking-[0.02em] text-ink-deep">
+                Everywhere Else in Arizona
+              </h3>
+              <p className="mt-3 text-[15px] leading-relaxed text-ink/75">
+                Glendale, Tempe, Peoria, Surprise, Tucson, Flagstaff, Prescott, Queen Creek, and rural
+                or Northern Arizona. If it&apos;s in Arizona, send it over — we buy statewide.
+              </p>
+              <Link
+                href="/for-agents"
+                className="mt-auto inline-flex pt-5 text-[12px] font-medium uppercase tracking-[0.16em] text-ink underline decoration-black/25 underline-offset-4 hover:decoration-black/60"
+              >
+                Send a deal anywhere in AZ
+              </Link>
+            </li>
           </ul>
           <div className="mt-12 max-w-3xl">
             <p className="text-[16px] leading-relaxed text-ink/80">
