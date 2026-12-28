@@ -175,6 +175,10 @@ export function CityLandingView({ city }: { city: CityPage }) {
             <Link href="/for-agents" className="underline decoration-black/30 underline-offset-4 hover:text-ink">
               For Agents
             </Link>
+            <span className="text-ink/40"> · </span>
+            <Link href="/areas-we-buy" className="underline decoration-black/30 underline-offset-4 hover:text-ink">
+              Areas We Buy
+            </Link>
             {otherCities.map((item) => (
               <span key={item.slug}>
                 <span className="text-ink/40"> · </span>

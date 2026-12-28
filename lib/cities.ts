@@ -21,6 +21,7 @@ export type CityPage = {
   housing: string[];
   files: string[];
   projectNote: string;
+  hubSummary: string;
   faqs: CityFaq[];
 };
 
@@ -65,6 +66,8 @@ export const cityPages: CityPage[] = [
     ],
     projectNote:
       "Recent Gilbert project work includes 89 N Riata St. That house is an example of the team's work, not a quote for the next file.",
+    hubSummary:
+      "Heritage District, Power Ranch, and Morrison Ranch. Inherited, HOA, vacant, and stale East Valley files.",
     faqs: [
       {
         question: "Do you buy Gilbert houses that need work or have HOA repair issues?",
@@ -146,6 +149,8 @@ export const cityPages: CityPage[] = [
     ],
     projectNote:
       "Recent Phoenix project work includes 13635 N 37th Way, 2320 N 52nd St #215, 4201 N 20th St #228, and 10901 W Sells Dr. Those addresses are examples of the team's work, not a quote for the next file.",
+    hubSummary:
+      "Encanto, Maryvale, Ahwatukee, and Valley condos. Repair, tenant-occupied, and hard-to-finance files.",
     faqs: [
       {
         question: "Do you buy Phoenix condos and townhomes that are hard to finance?",
@@ -228,6 +233,8 @@ export const cityPages: CityPage[] = [
     ],
     projectNote:
       "Recent Mesa project work includes 1455 N Alma School Rd #38. That unit is an example of the team's work, not a quote for the next file.",
+    hubSummary:
+      "West Mesa ranch and east Mesa HOA streets. Inherited, stale, and condo files from Alma School to Eastmark.",
     faqs: [
       {
         question: "Do you buy older Mesa houses that need repairs?",
@@ -296,6 +303,8 @@ export const cityPages: CityPage[] = [
     ],
     projectNote:
       "Recent Chandler project work includes 769 W Flintlock Way. That house is an example of the team's work, not a quote for the next file.",
+    hubSummary:
+      "North Chandler ranch, Ocotillo, and Fulton Ranch. HOA, rental, and hard-to-finance files.",
     faqs: [
       {
         question: "Do you buy Chandler houses that need repairs or HOA work?",
@@ -364,6 +373,8 @@ export const cityPages: CityPage[] = [
     ],
     projectNote:
       "Scottsdale files include 6845 E Pinchot Ave, an active project, and 2938 N 61st Pl, Unit 258, shown as projections. Target prices on those are targets, not closed sales.",
+    hubSummary:
+      "South Scottsdale condos through north Scottsdale estates. Luxury, inherited, and association files.",
     faqs: [
       {
         question: "Do you buy Scottsdale luxury homes and condos that need work?",
@@ -525,8 +536,8 @@ export function cityBreadcrumbJsonLd(city: CityPage) {
       {
         "@type": "ListItem",
         position: 2,
-        name: "For Agents",
-        item: `${site.url}/for-agents`,
+        name: "Areas We Buy",
+        item: `${site.url}/areas-we-buy`,
       },
       {
         "@type": "ListItem",
@@ -550,5 +561,113 @@ export function cityWebPageJsonLd(city: CityPage) {
     about: { "@id": `${site.url}${city.path}#business` },
     publisher: { "@id": `${site.url}/#business` },
     inLanguage: "en-US",
+  };
+}
+
+const areasWeBuyPath = "/areas-we-buy";
+
+export function areasWeBuyBusinessJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": ["RealEstateAgent", "LocalBusiness"],
+    "@id": `${site.url}${areasWeBuyPath}#business`,
+    name: site.name,
+    url: `${site.url}${areasWeBuyPath}`,
+    image: `${site.url}/images/team-photo.jpg`,
+    logo: `${site.url}/images/vivo-logo.png`,
+    telephone: "+1-602-557-4479",
+    email: site.email,
+    description: site.areasWeBuyDescription,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: site.street,
+      addressLocality: site.locality,
+      addressRegion: site.region,
+      postalCode: site.postalCode,
+      addressCountry: "US",
+    },
+    areaServed: [
+      { "@type": "State", name: "Arizona" },
+      ...cityPages.map((city) => ({
+        "@type": "City",
+        name: city.name,
+        containedInPlace: { "@type": "State", name: "Arizona" },
+      })),
+    ],
+    employee: {
+      "@type": "Person",
+      name: site.personLegal,
+      jobTitle: "Licensed Arizona Real Estate Salesperson",
+      identifier: site.licenseLabel,
+      telephone: "+1-602-557-4479",
+      email: site.email,
+    },
+    parentOrganization: {
+      "@type": "RealEstateAgent",
+      name: site.broker,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: site.street,
+        addressLocality: site.locality,
+        addressRegion: site.region,
+        postalCode: site.postalCode,
+        addressCountry: "US",
+      },
+    },
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: "+1-602-557-4479",
+      email: site.email,
+      contactType: "sales",
+      areaServed: "US-AZ",
+      availableLanguage: ["English"],
+    },
+  };
+}
+
+export function areasWeBuyCollectionJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${site.url}${areasWeBuyPath}#webpage`,
+    url: `${site.url}${areasWeBuyPath}`,
+    name: "Areas We Buy in Arizona",
+    description: site.areasWeBuyDescription,
+    isPartOf: { "@id": `${site.url}/#website` },
+    about: { "@id": `${site.url}${areasWeBuyPath}#business` },
+    publisher: { "@id": `${site.url}/#business` },
+    inLanguage: "en-US",
+    mainEntity: {
+      "@type": "ItemList",
+      name: "Valley city pages",
+      numberOfItems: cityPages.length,
+      itemListElement: cityPages.map((city, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: `${city.name}, AZ`,
+        url: `${site.url}${city.path}`,
+      })),
+    },
+  };
+}
+
+export function areasWeBuyBreadcrumbJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: `${site.url}/`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Areas We Buy",
+        item: `${site.url}${areasWeBuyPath}`,
+      },
+    ],
   };
 }

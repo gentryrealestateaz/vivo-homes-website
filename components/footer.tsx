@@ -100,6 +100,11 @@ export function Footer() {
             Markets / Service Areas
           </h2>
           <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            <li>
+              <Link href="/areas-we-buy" className="hover:text-white/70">
+                Areas We Buy
+              </Link>
+            </li>
             {cityPages.map((city) => (
               <li key={city.slug}>
                 <Link href={city.path} className="hover:text-white/70">

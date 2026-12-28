@@ -49,12 +49,12 @@ export function Header() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-5 xl:gap-7 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-4 xl:gap-6 lg:flex" aria-label="Primary">
           {nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/85 transition hover:text-white"
+              className="whitespace-nowrap text-[11px] font-medium uppercase tracking-[0.18em] text-white/85 transition hover:text-white xl:tracking-[0.22em]"
             >
               {item.label}
             </Link>

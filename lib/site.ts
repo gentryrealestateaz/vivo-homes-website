@@ -26,11 +26,14 @@ export const site = {
     "Send a Gilbert, Phoenix, or Arizona property to Vivo Homes. Built by Realtors, for Realtors. Gilbert office. Text (602) 557-4479.",
   forAgentsDescription:
     "Written cash offers within a few hours for Arizona listing agents. We buy anything, from luxury homes to cheap condos. Average closing is 7 to 10 days. We work directly with agents.",
+  areasWeBuyDescription:
+    "Vivo Homes buys distressed, inherited, stale, hoarder, and as-is properties anywhere in Arizona. Core markets are the East Valley and Phoenix metro. Average closing is 7 to 10 days.",
 } as const;
 
 export const nav = [
   { href: "/#top", label: "Vivo Homes" },
   { href: "/for-agents", label: "For Agents" },
+  { href: "/areas-we-buy", label: "Areas We Buy" },
   { href: "/#team", label: "Meet the Team" },
   { href: "/#projects", label: "Current Projects" },
 ] as const;

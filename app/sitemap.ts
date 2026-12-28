@@ -19,6 +19,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    {
+      url: `${site.url}/areas-we-buy`,
+      lastModified: new Date("2026-12-28"),
+      changeFrequency: "weekly",
+      priority: 0.85,
+    },
     ...cityPages.map((city) => ({
       url: `${site.url}${city.path}`,
       lastModified: cityLastModified,
